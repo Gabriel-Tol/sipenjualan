@@ -151,13 +151,30 @@
             box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.05);
         }
 
-        /* Button Transitions */
+        /* Button Transitions — only animate transform & opacity */
         .btn-primary {
-            transition: background-color 200ms ease, transform 150ms ease;
+            position: relative;
+            overflow: hidden;
+            transition: transform 150ms ease;
         }
 
-        .btn-primary:hover {
-            background-color: #333333;
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #333333;
+            opacity: 0;
+            transition: opacity 200ms ease;
+            z-index: 0;
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary > * {
+            position: relative;
+            z-index: 1;
         }
 
         .btn-primary:active {
@@ -173,7 +190,7 @@
             border-radius: var(--radius-sm);
             background: var(--color-canvas);
             cursor: pointer;
-            transition: all 150ms ease;
+            transition: background 150ms ease, border-color 150ms ease;
         }
 
         .custom-checkbox:checked {
