@@ -1,0 +1,15 @@
+﻿@ Review package: Task 2
+## Commits
+f60c17a fix: disable registration, add username login field
+9e8d575 feat: add database migrations for users, kategori, barang
+
+## Files changed
+- app/Database/Migrations/2026-06-27-000001_ExtendUsersTable.php
+- app/Database/Migrations/2026-06-27-000002_CreateKategoriBarangTable.php
+- app/Database/Migrations/2026-06-27-000003_CreateBarangTable.php
+
+## Key changes
+- Extends Shield users table with nama_lengkap, role, is_active columns
+- Creates kategori_barang table with nama_kategori (unique), deskripsi
+- Creates barang table with kode_sku (unique), foreign key to kategori_barang
+- Seeds default admin user (admin/admin123)

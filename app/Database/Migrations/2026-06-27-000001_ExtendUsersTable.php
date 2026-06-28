@@ -27,10 +27,11 @@ class ExtendUsersTable extends Migration
 
         // Insert password identity for admin user
         $this->db->table('auth_identities')->insert([
-            'user_id'   => $userId,
-            'type'      => 'email_password',
-            'name'      => 'admin@sinarlaris.com',
-            'secret'    => password_hash('admin123', PASSWORD_BCRYPT),
+            'user_id'    => $userId,
+            'type'       => 'email_password',
+            'name'       => 'email_password',
+            'secret'     => 'admin@sinarlaris.com',
+            'secret2'    => password_hash('admin123', PASSWORD_BCRYPT),
             'created_at' => date('Y-m-d H:i:s'),
         ]);
     }

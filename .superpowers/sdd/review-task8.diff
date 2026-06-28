@@ -1,0 +1,14 @@
+﻿@ Review package: Task 8
+## Commits
+bb7f1cd feat: customize shield login view with Bootstrap 5
+
+## Files changed
+- app/Views/Auth/login.php — Bootstrap 5 styled login form
+- app/Config/Auth.php — Updated to point to custom view
+
+## Key changes
+- Custom login view with centered card layout
+- Store branding (Toko Sinar Laris)
+- Form fields: email/username, password, remember me
+- Error handling with Bootstrap alerts
+- CSRF protection via csrf_field()

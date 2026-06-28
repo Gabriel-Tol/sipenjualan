@@ -2,21 +2,22 @@
 
 ## Project
 
-CodeIgniter 4 web app — **Sistem Informasi Penjualan dan Stok Barang Toko Sembako Sinar Laris** (POS & inventory for a grocery store). Two roles: `admin` (full access) and `pemilik` (read-only + reports).
+CodeIgniter 4 web app — **Sistem Informasi Penjualan dan Stok Barang Toko Sembako Sinar Laris** (POS & inventory for a grocery store). Two roles: `admin` (full CRUD access) and `pemilik` (read-only + reports).
 
-**Status:** Greenfield — only the CI4 starter skeleton exists. All features are specified in `prd.md`.
+**Status:** Core features implemented — auth, CRUD barang/kategori/supplier, POS, barang masuk, stok mutations, PDF nota. Missing: Laporan/PDF reports, dashboard charts, Log Aktivitas, Pengguna management, and test coverage.
 
 ## Setup
 
 ```bash
 composer install
-cp env .env          # then set baseURL, database credentials
-php spark migrate    # run after creating DB
+cp env .env          # set app.baseURL, database credentials (MySQL, db: sipenjualan)
+php spark migrate    # run all migrations (8 tables + assign-admin-group seeder)
 ```
 
 - Web root is `public/`, not project root
 - PHP 8.2+ required (intl, mbstring, mysqlnd extensions)
-- MySQL 8 database — create it manually before migrating
+- MySQL 8 database — create manually before migrating
+- `.env` already configured with `localhost:8080` and `sipenjualan` DB
 
 ## Commands
 
@@ -26,39 +27,40 @@ php spark migrate    # run after creating DB
 | Run all tests | `composer test` or `vendor/bin/phpunit` |
 | Run single test file | `vendor/bin/phpunit tests/unit/SomeTest.php` |
 | Migrations | `php spark migrate` |
-| Seed database | `php spark db:seed SeederName` |
 | Create migration | `php spark make:migration MigrationName` |
 | Create model | `php spark make:model ModelName` |
 | Create controller | `php spark make:controller ControllerName` |
-| Clear cache | `php spark cache:clear` |
 
 ## Architecture
 
 - **MVC** — Controllers in `app/Controllers/`, Models in `app/Models/`, Views in `app/Views/`
-- Views use CI4 `extend('layouts/main')` and `section('content')` for layouts
-- Routes defined in `app/Config/Routes.php`
-- Auth via **CodeIgniter Shield** — install with `composer require codeigniter4/shield`
-- PDF generation via **DomPDF** — install with `composer require dompdf/dompdf`
-- Assets (CSS/JS/images) go in `public/assets/`
-- File uploads: `public/assets/uploads/barang/` (products), `public/assets/uploads/profil/` (users)
+- Layout: `app/Views/layouts/main.php` — custom **Tailwind CSS** design (NOT Bootstrap/Lumino)
+- Routes in `app/Config/Routes.php` — all admin routes behind `['filter' => 'group:admin']`
+- Auth via **CodeIgniter Shield** — username-based login, custom `LoginController` override at `app/Controllers/Auth/LoginController.php`
+- PDF via **DomPDF** — used in `TransaksiController::notaPdf()` for A5 receipt, paper set to `A5 portrait`
+- Frontend: Tailwind CDN + Phosphor Icons + Playfair Display font. No build step.
+- Assets in `public/assets/` (uploads: `public/assets/uploads/barang/`)
 
 ## Key Conventions
 
-- SKU format: `BRG-YYYYMMDD-NNNN` (auto-generated)
-- Transaction number format: `TRX-YYYYMMDD-NNNN`
-- Receiving number format: `BMK-YYYYMMDD-NNNN`
-- Template: **Lumino Bootstrap 5** — place in `public/assets/lumino/`
-- Logs: `app/Models/LogAktivitasModel.php` records all CRUD actions
-- Stock movements tracked in `mutasi_stok` table with before/after snapshots
+- SKU format: `BRG-YYYYMMDD-NNNN` (auto-generated in `BarangModel::generateKodeSKU()`)
+- Transaction number: `TRX-YYYYMMDD-NNNN` (auto-generated in `TransaksiModel::generateNoTransaksi()`)
+- Receiving number: `BMK-YYYYMMDD-NNNN` (auto-generated in `BarangMasukModel`)
+- Stock mutations tracked via `MutasiStokModel::recordMutasi()` — records before/after snapshots
+- POS (`TransaksiController::store()`) accepts JSON POST, returns JSON with `redirect` URL
+- Barcode/QR not implemented
 
 ## Source of Truth
 
-`prd.md` is the complete spec — schema, user flows, page mapping, folder structure, milestones. Always refer to it before implementing features.
+`prd.md` is the full spec (schema, flows, page mapping, milestones). `flow.md` has UI wireframes and flow diagrams. Always refer to them before implementing features.
 
 ## Gotchas
 
 - Do NOT point web server to project root — use `public/` only
-- `env` must be copied to `.env` and configured before app works
-- Test DB config uses SQLite in-memory (`phpunit.dist.xml`) — no MySQL needed for tests
-- Code coverage reports go to `build/logs/`
-- Migrations are excluded from autoloader — check `app/Database/Migrations/` manually
+- `.env` must exist and have correct DB credentials before app works
+- Test config in `phpunit.dist.xml` uses CI4 bootstrap (no MySQL configured for tests yet)
+- `composer.json` excludes `**/Database/Migrations/**` from autoloader — models don't auto-discover migrations
+- Shield login uses **username** only (not email) — see `Config/Auth.php::$validFields = ['username']`
+- Shield registration is disabled (`$allowRegistration = false`)
+- `TransaksiController::store()` uses DB transactions with `transException(true)` — always wrap multi-table writes this way
+- Flash messages use `session()->getFlashdata('success')` and `getFlashdata('error')` — views check both

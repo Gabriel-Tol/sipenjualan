@@ -1,0 +1,16 @@
+﻿@ Review package: Task 5
+## Commits
+225d216 feat: add kategori CRUD (model, controller, views)
+
+## Files changed
+- app/Models/KategoriBarangModel.php — Standard CRUD model
+- app/Controllers/KategoriController.php — CRUD controller with validation
+- app/Views/kategori/index.php — Table listing view
+- app/Views/kategori/_form.php — Shared create/edit form
+
+## Key changes
+- KategoriBarangModel with getKategoriCount() method
+- KategoriController with full CRUD (index, create, store, edit, update, delete)
+- Validation rules for nama_kategori (required, unique)
+- Dependency check before delete (blocks if kategori used by barang)
+- Bootstrap 5 views with table and form

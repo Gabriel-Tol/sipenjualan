@@ -1,0 +1,13 @@
+﻿@ Review package: Task 7
+## Commits
+77b4ac0 feat: add dashboard with stat cards and kategori seeder
+
+## Files changed
+- app/Database/Seeds/KategoriSeeder.php — 8 default kategori
+- app/Controllers/DashboardController.php — stat cards data
+- app/Views/dashboard/index.php — 3 colored stat cards + stok kritis warning table
+
+## Key changes
+- KategoriSeeder with 8 default categories (Beras, Minyak, Gula, Tepung, Minuman, Snack, Bumbu Dapur, Kebersihan)
+- DashboardController with total barang, kategori, stok kritis counts
+- Dashboard view with 3 stat cards (primary, success, danger) and stok kritis table

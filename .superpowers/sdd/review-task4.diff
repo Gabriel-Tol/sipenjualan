@@ -1,0 +1,14 @@
+﻿@ Review package: Task 4
+## Commits
+a8b7d2a feat: add main and auth layout views with Bootstrap 5
+
+## Files changed
+- app/Views/layouts/main.php — fixed sidebar + topbar layout with flash messages
+- app/Views/layouts/auth.php — centered card layout for auth pages
+
+## Key changes
+- Fixed sidebar (250px) with navigation links
+- Top navbar with page title and date
+- Flash message display (success/error alerts)
+- Bootstrap 5 via CDN
+- Auth layout for login/register pages

@@ -1,0 +1,18 @@
+﻿@ Review package: Task 6
+## Commits
+a5a7fa6 feat: add barang CRUD (model, controller, views, file upload)
+
+## Files changed
+- app/Models/BarangModel.php — SKU generation, stok kritis, search
+- app/Controllers/BarangController.php — Full CRUD + file upload + image resize
+- app/Views/barang/index.php — Table with search, stock badges
+- app/Views/barang/_form.php — Create/edit form with photo preview
+- app/Views/barang/show.php — Detail view with category name lookup
+
+## Key changes
+- BarangModel with beforeInsert() event for SKU generation
+- SKU format: BRG-YYYYMMDD-NNNN with daily counter
+- File upload with validation (image types, max 2MB)
+- Image resize to 500x500px using CI4 Image library
+- Search by nama_barang or kode_sku
+- Stock badges: Aman (green), Kritis (yellow), Habis (red)

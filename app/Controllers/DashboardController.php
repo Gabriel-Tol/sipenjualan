@@ -13,11 +13,13 @@ class DashboardController extends BaseController
         $kategoriModel = new KategoriBarangModel();
 
         $data = [
-            'title'           => 'Dashboard',
-            'totalBarang'     => $barangModel->getBarangCount(),
-            'stokKritisCount' => $barangModel->getStokKritisCount(),
-            'stokKritis'      => $barangModel->getStokKritis(),
-            'kategoriCount'   => $kategoriModel->getKategoriCount(),
+            'title'             => 'Dashboard',
+            'totalBarang'       => $barangModel->getBarangCount(),
+            'stokKritisCount'   => $barangModel->getStokKritisCount(),
+            'stokKritis'        => $barangModel->getStokKritis(),
+            'kategoriCount'     => $kategoriModel->getKategoriCount(),
+            'recentBarang'      => $barangModel->getRecentBarang(5),
+            'transaksiHariIni'  => 0,
         ];
 
         return view('dashboard/index', $data);

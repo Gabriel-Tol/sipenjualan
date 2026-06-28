@@ -1,0 +1,11 @@
+﻿@ Review package: Task 1
+## Commits
+af67e50 feat: install codeigniter shield and configure environment
+
+## Files changed
+- Shield config files added (Auth.php, AuthGroups.php, AuthToken.php)
+- Composer dependencies updated
+- Environment configured
+
+## Diff
+Large first commit with CI4 starter + Shield installation. Key Shield files: app/Config/Auth.php, app/Config/AuthGroups.php, app/Config/AuthToken.php

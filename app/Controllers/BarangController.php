@@ -18,9 +18,26 @@ class BarangController extends BaseController
 
     public function index()
     {
+        $search = $this->request->getGet('search');
+
+        $builder = $this->barangModel->builder();
+        $builder->select('barang.*, kategori_barang.nama_kategori');
+        $builder->join('kategori_barang', 'kategori_barang.id = barang.kategori_id', 'left');
+        $builder->where('barang.is_active', 1);
+
+        if ($search) {
+            $builder->groupStart();
+            $builder->like('barang.nama_barang', $search);
+            $builder->orLike('barang.kode_sku', $search);
+            $builder->groupEnd();
+        }
+
+        $builder->orderBy('barang.id', 'DESC');
+
         $data = [
-            'barang' => $this->barangModel->findAll(),
+            'barang' => $builder->get()->getResultArray(),
             'title'  => 'Daftar Barang',
+            'search' => $search ?? '',
         ];
         return view('barang/index', $data);
     }
@@ -41,8 +58,8 @@ class BarangController extends BaseController
             'kategori_id'   => 'required|integer',
             'harga_beli'    => 'required|decimal|greater_than[0]',
             'harga_jual'    => 'required|decimal|greater_than[0]',
-            'stok'          => 'required|integer|greater_than_equal[0]',
-            'stok_minimum'  => 'required|integer|greater_than_equal[0]',
+            'stok'          => 'required|integer|greater_than_equal_to[0]',
+            'stok_minimum'  => 'required|integer|greater_than_equal_to[0]',
             'satuan'        => 'required|max_length[20]',
             'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
         ];
@@ -125,8 +142,8 @@ class BarangController extends BaseController
             'kategori_id'   => 'required|integer',
             'harga_beli'    => 'required|decimal|greater_than[0]',
             'harga_jual'    => 'required|decimal|greater_than[0]',
-            'stok'          => 'required|integer|greater_than_equal[0]',
-            'stok_minimum'  => 'required|integer|greater_than_equal[0]',
+            'stok'          => 'required|integer|greater_than_equal_to[0]',
+            'stok_minimum'  => 'required|integer|greater_than_equal_to[0]',
             'satuan'        => 'required|max_length[20]',
             'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
         ];

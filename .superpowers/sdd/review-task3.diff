@@ -1,0 +1,14 @@
+﻿@ Review package: Task 3
+## Commits
+35cead2 feat: configure shield groups, permissions, and routes
+
+## Files changed
+- app/Config/AuthGroups.php — 2 groups (admin, pemilik), 13 permissions
+- app/Config/Routes.php — Protected routes with auth/permission filters
+- app/Database/Migrations/2026-06-28-044432_AssignAdminGroup.php — Admin group assignment
+
+## Key changes
+- Configured Shield groups: admin (full access), pemilik (read-only + reports)
+- Added 13 permissions for barang, kategori, pengguna, laporan
+- Routes protected with auth and permission filters
+- Admin user assigned to admin group via migration

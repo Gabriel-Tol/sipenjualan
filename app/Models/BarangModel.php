@@ -71,4 +71,14 @@ class BarangModel extends Model
     {
         return $this->countAllResults();
     }
+
+    public function getRecentBarang(int $limit = 5): array
+    {
+        return $this->select('barang.*, kategori_barang.nama_kategori as kategori_nama')
+            ->join('kategori_barang', 'kategori_barang.id = barang.kategori_id', 'left')
+            ->where('barang.is_active', 1)
+            ->orderBy('barang.id', 'DESC')
+            ->limit($limit)
+            ->findAll();
+    }
 }
