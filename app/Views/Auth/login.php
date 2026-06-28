@@ -57,11 +57,11 @@
 
                 <!-- Error Messages -->
                 <?php if (session('error') !== null) : ?>
-                    <div class="border-l-3 border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6" style="border-left-width: 3px;">
+                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6>
                         <p class="text-sm text-pale-red-text"><?= esc(session('error')) ?></p>
                     </div>
                 <?php elseif (session('errors') !== null) : ?>
-                    <div class="border-l-3 border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6" style="border-left-width: 3px;">
+                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6>
                         <?php if (is_array(session('errors'))) : ?>
                             <?php foreach (session('errors') as $error) : ?>
                                 <p class="text-sm text-pale-red-text"><?= esc($error) ?></p>
@@ -74,7 +74,7 @@
 
                 <!-- Success Message -->
                 <?php if (session('message') !== null) : ?>
-                    <div class="border-l-3 border-pale-green-text bg-pale-green-bg px-4 py-3 mb-6" style="border-left-width: 3px;">
+                    <div class="border-l-[3px] border-pale-green-text bg-pale-green-bg px-4 py-3 mb-6>
                         <p class="text-sm text-pale-green-text"><?= esc(session('message')) ?></p>
                     </div>
                 <?php endif; ?>
@@ -134,7 +134,8 @@
                     <!-- Login Button -->
                     <button
                         type="submit"
-                        class="btn-primary w-full h-12 bg-text-primary text-white font-medium rounded-md flex items-center justify-center gap-2"
+                        class="btn-primary w-full h-12 bg-text-primary text-white font-medium flex items-center justify-center gap-2"
+                        style="border-radius: 6px;"
                     >
                         Masuk
                         <i class="ph-bold ph-arrow-right text-base"></i>
