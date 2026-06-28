@@ -57,11 +57,11 @@
 
                 <!-- Error Messages -->
                 <?php if (session('error') !== null) : ?>
-                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6>
+                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6"
                         <p class="text-sm text-pale-red-text"><?= esc(session('error')) ?></p>
                     </div>
                 <?php elseif (session('errors') !== null) : ?>
-                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6>
+                    <div class="border-l-[3px] border-pale-red-text bg-pale-red-bg px-4 py-3 mb-6"
                         <?php if (is_array(session('errors'))) : ?>
                             <?php foreach (session('errors') as $error) : ?>
                                 <p class="text-sm text-pale-red-text"><?= esc($error) ?></p>
@@ -74,7 +74,7 @@
 
                 <!-- Success Message -->
                 <?php if (session('message') !== null) : ?>
-                    <div class="border-l-[3px] border-pale-green-text bg-pale-green-bg px-4 py-3 mb-6>
+                    <div class="border-l-[3px] border-pale-green-text bg-pale-green-bg px-4 py-3 mb-6"
                         <p class="text-sm text-pale-green-text"><?= esc(session('message')) ?></p>
                     </div>
                 <?php endif; ?>
