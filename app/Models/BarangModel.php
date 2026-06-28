@@ -59,8 +59,10 @@ class BarangModel extends Model
 
     public function search(string $keyword)
     {
-        return $this->like('nama_barang', $keyword)
+        return $this->groupStart()
+            ->like('nama_barang', $keyword)
             ->orLike('kode_sku', $keyword)
+            ->groupEnd()
             ->where('is_active', 1)
             ->findAll();
     }

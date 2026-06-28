@@ -44,7 +44,7 @@ class BarangController extends BaseController
             'stok'          => 'required|integer|greater_than_equal[0]',
             'stok_minimum'  => 'required|integer|greater_than_equal[0]',
             'satuan'        => 'required|max_length[20]',
-            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]',
+            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
         ];
 
         if (!$this->validate($rules)) {
@@ -128,7 +128,7 @@ class BarangController extends BaseController
             'stok'          => 'required|integer|greater_than_equal[0]',
             'stok_minimum'  => 'required|integer|greater_than_equal[0]',
             'satuan'        => 'required|max_length[20]',
-            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]',
+            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
         ];
 
         if (!$this->validate($rules)) {

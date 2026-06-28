@@ -5,7 +5,7 @@
 <div class="card">
     <div class="card-body">
         <?php if (session()->get('errors')): ?>
-            <div class="alert alert-danger"><?= session()->get('errors') ?></div>
+            <div class="alert alert-danger"><?= esc(session()->get('errors')) ?></div>
         <?php endif; ?>
 
         <form action="<?= isset($barang) ? '/barang/' . $barang['id'] : '/barang' ?>" method="POST" enctype="multipart/form-data">
