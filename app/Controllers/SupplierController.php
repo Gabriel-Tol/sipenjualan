@@ -35,7 +35,7 @@ class SupplierController extends BaseController
             'alamat'        => 'max_length[255]',
             'no_telepon'    => 'max_length[20]',
             'nama_kontak'   => 'max_length[100]',
-            'email'         => 'valid_email|max_length[100]',
+            'email'         => 'permit_empty|valid_email|max_length[100]',
         ];
 
         if (!$this->validate($rules)) {
@@ -80,7 +80,7 @@ class SupplierController extends BaseController
             'alamat'        => 'max_length[255]',
             'no_telepon'    => 'max_length[20]',
             'nama_kontak'   => 'max_length[100]',
-            'email'         => 'valid_email|max_length[100]',
+            'email'         => 'permit_empty|valid_email|max_length[100]',
         ];
 
         if (!$this->validate($rules)) {

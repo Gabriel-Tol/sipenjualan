@@ -10,7 +10,7 @@
 </style>
 
 <a href="/barang" class="inline-flex items-center gap-1.5 text-sm font-medium transition-colors" style="color: var(--text-secondary); text-decoration: none; margin-bottom: 1.5rem;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
-  <ph-arrow-left weight="bold" style="font-size: 1rem;"></ph-arrow-left>
+  <i class="ph ph-arrow-left" style="font-size: 1rem;"></i>
   Kembali ke Daftar Barang
 </a>
 
@@ -22,7 +22,7 @@
         <img src="/<?= esc($barang['foto_barang']) ?>" alt="<?= esc($barang['nama_barang']) ?>" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: var(--radius-sm);">
       <?php else: ?>
         <div style="width: 100%; height: 200px; background: var(--bg-primary); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
-          <ph-image weight="light" style="font-size: 3rem; color: var(--text-tertiary);"></ph-image>
+          <i class="ph ph-image" style="font-size: 3rem; color: var(--text-tertiary);"></i>
         </div>
       <?php endif; ?>
     </div>
@@ -84,7 +84,7 @@
 
       <div style="display: flex; gap: 0.75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light);">
         <a href="/barang/<?= $barang['id'] ?>/edit" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; background: var(--text-primary); color: var(--bg-card); font-size: 0.875rem; font-weight: 500; border-radius: var(--radius-sm); text-decoration: none; transition: opacity 0.15s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
-          <ph-pencil weight="bold" style="font-size: 1rem;"></ph-pencil>
+          <i class="ph ph-pencil" style="font-size: 1rem;"></i>
           Edit
         </a>
         <a href="/barang" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; background: transparent; color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; border-radius: var(--radius-sm); text-decoration: none; transition: color 0.15s;" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">

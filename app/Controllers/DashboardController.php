@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\BarangModel;
 use App\Models\KategoriBarangModel;
+use App\Models\TransaksiModel;
 
 class DashboardController extends BaseController
 {
@@ -11,6 +12,7 @@ class DashboardController extends BaseController
     {
         $barangModel = new BarangModel();
         $kategoriModel = new KategoriBarangModel();
+        $transaksiModel = new TransaksiModel();
 
         $data = [
             'title'             => 'Dashboard',
@@ -19,7 +21,8 @@ class DashboardController extends BaseController
             'stokKritis'        => $barangModel->getStokKritis(),
             'kategoriCount'     => $kategoriModel->getKategoriCount(),
             'recentBarang'      => $barangModel->getRecentBarang(5),
-            'transaksiHariIni'  => 0,
+            'transaksiHariIni'  => $transaksiModel->getTransaksiHariIni(),
+            'penjualanHariIni'  => $transaksiModel->getPenjualanHariIni(),
         ];
 
         return view('dashboard/index', $data);

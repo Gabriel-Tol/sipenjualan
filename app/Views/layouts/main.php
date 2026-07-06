@@ -265,15 +265,15 @@
             <span style="font-size:0.8125rem;color:var(--text-tertiary)"><?= date('d M Y') ?></span>
         </div>
         <div class="main-content">
-            <?php if (session()->getFlashdata('success')): ?>
+            <?php $flashSuccess = session()->getFlashdata('success'); if (!empty($flashSuccess) && trim($flashSuccess) !== ''): ?>
                 <div class="flash-message flash-success">
-                    <span><?= session()->getFlashdata('success') ?></span>
+                    <span><?= esc($flashSuccess) ?></span>
                     <button onclick="this.parentElement.remove()" style="font-size:1.125rem;line-height:1">&times;</button>
                 </div>
             <?php endif; ?>
-            <?php if (session()->getFlashdata('error')): ?>
+            <?php $flashError = session()->getFlashdata('error'); if (!empty($flashError) && trim($flashError) !== ''): ?>
                 <div class="flash-message flash-error">
-                    <span><?= session()->getFlashdata('error') ?></span>
+                    <span><?= esc($flashError) ?></span>
                     <button onclick="this.parentElement.remove()" style="font-size:1.125rem;line-height:1">&times;</button>
                 </div>
             <?php endif; ?>

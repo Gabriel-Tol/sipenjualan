@@ -45,8 +45,9 @@ class BarangController extends BaseController
     public function create()
     {
         $data = [
-            'kategori' => $this->kategoriModel->findAll(),
-            'title'    => 'Tambah Barang',
+            'barang'    => [],
+            'kategori'  => $this->kategoriModel->findAll(),
+            'title'     => 'Tambah Barang',
         ];
         return view('barang/_form', $data);
     }
@@ -61,7 +62,7 @@ class BarangController extends BaseController
             'stok'          => 'required|integer|greater_than_equal_to[0]',
             'stok_minimum'  => 'required|integer|greater_than_equal_to[0]',
             'satuan'        => 'required|max_length[20]',
-            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
+            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|ext_in[foto_barang,jpg,jpeg,png,webp]',
         ];
 
         if (!$this->validate($rules)) {
@@ -69,6 +70,7 @@ class BarangController extends BaseController
         }
 
         $data = [
+            'kode_sku'      => $this->barangModel->generateKodeSKU(),
             'nama_barang'   => $this->request->getPost('nama_barang'),
             'kategori_id'   => $this->request->getPost('kategori_id'),
             'harga_beli'    => $this->request->getPost('harga_beli'),
@@ -145,7 +147,7 @@ class BarangController extends BaseController
             'stok'          => 'required|integer|greater_than_equal_to[0]',
             'stok_minimum'  => 'required|integer|greater_than_equal_to[0]',
             'satuan'        => 'required|max_length[20]',
-            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|accepted_files[foto_barang,jpg,jpeg,png,webp]',
+            'foto_barang'   => 'is_image[foto_barang]|max_size[foto_barang,2048]|ext_in[foto_barang,jpg,jpeg,png,webp]',
         ];
 
         if (!$this->validate($rules)) {
@@ -201,7 +203,10 @@ class BarangController extends BaseController
 
     public function search()
     {
-        $keyword = $this->request->getGet('q');
+        $keyword = $this->request->getGet('q') ?? '';
+        if (empty($keyword)) {
+            return $this->response->setJSON([]);
+        }
         $results = $this->barangModel->search($keyword);
         return $this->response->setJSON($results);
     }

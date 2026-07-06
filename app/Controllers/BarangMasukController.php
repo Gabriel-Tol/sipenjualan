@@ -50,9 +50,6 @@ class BarangMasukController extends BaseController
             'supplier_id'    => 'required|integer',
             'tanggal_masuk'  => 'required|valid_date',
             'keterangan'     => 'permit_empty',
-            'barang_id'      => 'required|min_length[1]',
-            'jumlah'         => 'required|min_length[1]',
-            'harga_beli'     => 'required|min_length[1]',
         ];
 
         if (!$this->validate($rules)) {
@@ -89,8 +86,9 @@ class BarangMasukController extends BaseController
             }
 
             $headerData = [
+                'no_penerimaan' => $this->barangMasukModel->generateNoPenerimaan(),
                 'supplier_id'   => $this->request->getPost('supplier_id'),
-                'user_id'       => session()->get('user_id'),
+                'user_id'       => session()->get('user')->id ?? 1,
                 'tanggal_masuk' => $this->request->getPost('tanggal_masuk'),
                 'total_nilai'   => $totalNilai,
                 'keterangan'    => $this->request->getPost('keterangan'),

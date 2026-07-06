@@ -1,7 +1,7 @@
 # Alur & Fitur Aplikasi Toko Sinar Laris
 
 > **Sistem Informasi Penjualan dan Stok Barang**
-> Versi 1.0 — Juni 2026
+> Versi 1.1 — Juni 2026
 
 ---
 
@@ -18,6 +18,7 @@
 9. [Transaksi Penjualan (POS)](#9-transaksi-penjualan-pos)
 10. [Mutasi Stok](#10-mutasi-stok)
 11. [Cetak Nota Penjualan](#11-cetak-nota-penjualan)
+12. [Teknologi & Arsitektur](#12-teknologi--arsitektur)
 
 ---
 
@@ -34,7 +35,8 @@ Aplikasi ini adalah **sistem kasir digital** untuk mengelola:
 - Stok otomatis bertambah saat barang masuk dari supplier
 - Stok otomatis berkurang saat terjadi penjualan
 - Semua pergerakan stok tercatat otomatis (log)
-- Cetak nota penjualan dalam format PDF
+- Cetak nota penjualan dalam format PDF (A5)
+- Auto-numbering untuk SKU, nomor penerimaan, dan nomor transaksi
 
 ---
 
@@ -52,21 +54,27 @@ Aplikasi ini adalah **sistem kasir digital** untuk mengelola:
 ## 3. Alur Login
 
 ```
-┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│  Buka App   │ ──▶ │  Form Login  │ ──▶ │  Dashboard  │
-│             │     │  Username +  │     │  (Admin)    │
-│             │     │  Password    │     │             │
-└─────────────┘     └──────────────┘     └─────────────┘
-                          │
-                          │ Login gagal
-                          ▼
-                    ┌──────────────┐
-                    │  Pesan Error │
-                    │  "Username   │
-                    │  atau sandi  │
-                    │  salah"      │
-                    └──────────────┘
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────┐
+│   Buka App      │ ──▶ │  Split-Screen    │ ──▶ │  Dashboard  │
+│                 │     │  Login Form      │     │  (Admin)    │
+│                 │     │  Username +      │     │             │
+│                 │     │  Password        │     │             │
+└─────────────────┘     └──────────────────┘     └─────────────┘
+                              │
+                              │ Login gagal
+                              ▼
+                        ┌──────────────────┐
+                        │  Pesan Error     │
+                        │  "Username atau  │
+                        │  sandi salah"    │
+                        └──────────────────┘
 ```
+
+**Desain Login:**
+- Split-screen layout: branding di kiri, form di kanan
+- Branding menampilkan logo toko dan tagline
+- Form dengan validasi real-time
+- Username-based login (bukan email)
 
 **Langkah:**
 1. Buka aplikasi → halaman login muncul
@@ -125,7 +133,7 @@ Dashboard adalah halaman utama yang menampilkan ringkasan data:
 │  3  │ BRG-2026...  │ Minyak 1L  │ Sembako  │ 18.000 │ ◐ 5   │
 │  4  │ BRG-2026...  │ Teh Celup  │ Minuman  │  5.000 │ ○ 0   │
 └─────┴──────────────┴────────────┴──────────┴────────┴───────┘
-                                                          ● Aman
+                                                           ● Aman
 Status Stok:                                            ◐ Kritis
   ● Aman (stok > minimum)                               ○ Habis
   ◐ Kritis (stok ≤ minimum)
@@ -165,9 +173,20 @@ Status Stok:                                            ◐ Kritis
 - **Harga Jual** — harga jual ke pelanggan (wajib)
 - **Stok** — jumlah stok saat ini (wajib)
 - **Stok Minimum** — batas minimum untuk alert stok kritis (wajib)
-- **Foto Barang** — upload foto produk (opsional)
+- **Foto Barang** — upload foto produk (opsional, max 2MB, jpg/jpeg/png/webp)
 
 **Kode SKU** di-generate otomatis: `BRG-YYYYMMDD-NNNN`
+- Format: prefix `BRG` + tanggal + nomor urut 4 digit
+- Contoh: `BRG-20260628-0001`
+- Auto-generated saat insert, tidak bisa diedit manual
+
+### 5.3 Detail Barang
+
+Halaman detail menampilkan:
+- Foto barang (jika ada)
+- Informasi lengkap: SKU, nama, kategori, harga beli/jual, stok, satuan
+- Status stok dengan indikator warna (Habis/Kritis/Aman)
+- Tombol Edit dan Kembali
 
 ---
 
@@ -176,19 +195,19 @@ Status Stok:                                            ◐ Kritis
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Daftar Kategori                        [+ Tambah Kategori] │
-├─────┬──────────────────┬──────────────────────┬─────────────┤
-│  #  │ Nama Kategori    │ Deskripsi            │ Aksi        │
-├─────┼──────────────────┼──────────────────────┼─────────────┤
-│  1  │ Sembako         │ Beras, gula, minyak  │ ✏️  🗑️      │
-│  2  │ Minuman         │ Teh, kopi, susu      │ ✏️  🗑️      │
-│  3  │ Snack           │ Keripik, biskuit      │ ✏️  🗑️      │
-│  4  │ Bumbu Dapur     │ Garam, merica, dll   │ ✏️  🗑️      │
-│  5  │ Kebersihan      │ Sabun, sampo         │ ✏️  🗑️      │
-└─────┴──────────────────┴──────────────────────┴─────────────┘
+├─────┬──────────────────┬──────────────┬─────────────────────┤
+│  #  │ Nama Kategori    │ Deskripsi    │ Aksi                │
+├─────┼──────────────────┼──────────────┼─────────────────────┤
+│  1  │ Sembako         │ Beras, gula  │ ✏️ Edit  🗑️ Hapus  │
+│  2  │ Minuman         │ Teh, kopi    │ ✏️ Edit  🗑️ Hapus  │
+│  3  │ Snack           │ Keripik      │ ✏️ Edit  🗑️ Hapus  │
+│  4  │ Bumbu Dapur     │ Garam,merica │ ✏️ Edit  🗑️ Hapus  │
+│  5  │ Kebersihan      │ Sabun, sampo │ ✏️ Edit  🗑️ Hapus  │
+└─────┴──────────────────┴──────────────┴─────────────────────┘
 ```
 
 **Fitur:**
-- Tambah kategori baru
+- Tambah kategori baru (nama + deskripsi)
 - Edit nama & deskripsi kategori
 - Hapus kategori (tidak bisa jika masih dipakai oleh barang)
 
@@ -243,26 +262,28 @@ Fitur untuk mencatat penerimaan barang dari supplier. **Stok otomatis bertambah*
 ┌──────────────────────────────────────────────────────────────┐
 │  Tambah Penerimaan Barang                                     │
 ├──────────────────────────────────────────────────────────────┤
+│  Informasi Penerimaan                                         │
 │  Supplier    [▾ PT Sembako Jaya        ]                    │
 │  Tanggal     [📅 28/06/2026            ]                    │
+│  Keterangan  [Nomor surat jalan: SJ-001]                    │
 ├──────────────────────────────────────────────────────────────┤
-│  Barang          │ Jumlah │ Harga Beli  │ Subtotal          │
-├──────────────────┼────────┼─────────────┼───────────────────┤
-│ [▾ Beras Premium]│ [20  ] │ [Rp 12.000]│ Rp 240.000       │
-│ [▾ Gula Pasir  ] │ [15  ] │ [Rp 9.000 ]│ Rp 135.000       │
-│ [+ Tambah Item]                                           │
+│  Detail Items                                                 │
+│  Barang          │ Harga Beli  │ Jumlah │ Subtotal           │
+│  [▾ Beras Premium]│ [Rp 12.000]│ [20  ] │ Rp 240.000       │
+│  [▾ Gula Pasir  ] │ [Rp 9.000 ]│ [15  ] │ Rp 135.000       │
+│  [+ Tambah Item]                                             │
+│                                          Total: Rp 375.000   │
 ├──────────────────────────────────────────────────────────────┤
-│                        Total: Rp 375.000                    │
-│  Keterangan [Nomor surat jalan: SJ-001           ]          │
-├──────────────────────────────────────────────────────────────┤
-│  [💾 Simpan]  [↩ Batal]                                     │
+│  [💾 Simpan Penerimaan]  [↩ Batal]                           │
 └──────────────────────────────────────────────────────────────┘
 ```
 
 **Yang terjadi saat menyimpan:**
-1. Data penerimaan tersimpan (header + detail)
-2. **Stok barang otomatis bertambah** sesuai jumlah yang diterima
-3. **Mutasi stok tercatat** sebagai log "barang masuk"
+1. **No Penerimaan** di-generate otomatis: `BMK-YYYYMMDD-NNNN`
+2. Data penerimaan tersimpan (header + detail)
+3. **Stok barang otomatis bertambah** sesuai jumlah yang diterima
+4. **Mutasi stok tercatat** sebagai log "barang masuk"
+5. Redirect ke daftar barang masuk dengan pesan sukses
 
 ---
 
@@ -320,8 +341,8 @@ Fitur utama kasir untuk memproses penjualan.
 │                                     │  ─────────────────────────   │
 │                                     │  Total           Rp 94.000   │
 │                                     │                               │
-│                                     │  Uang Diterima  [100.000]   │
-│                                     │  Kembalian        Rp 6.000   │
+│                                     │  UANG DITERIMA  [100.000]   │
+│                                     │  KEMBALIAN        Rp 6.000   │
 │                                     │                               │
 │                                     │  [💰 Bayar & Simpan]         │
 │                                     │  [🔄 Transaksi Baru]         │
@@ -339,13 +360,35 @@ Fitur utama kasir untuk memproses penjualan.
 7. **Kembalian** dihitung otomatis
 8. **Klik "Bayar & Simpan"** — transaksi tersimpan, stok berkurang otomatis
 
-### 9.4 Yang Terjadi Saat "Bayar & Simpan"
+### 9.4 Validasi Pembayaran
 
-1. ✅ Data transaksi tersimpan (no transaksi, total, bayar, kembalian)
-2. ✅ Detail item tersimpan (nama, harga, jumlah per item)
-3. ✅ **Stok barang berkurang** otomatis
-4. ✅ **Mutasi stok tercatat** sebagai log "keluar"
-5. ✅ Muncul popup sukses dengan pilihan cetak nota
+Saat klik "Bayar & Simpan", sistem melakukan validasi:
+- Keranjang tidak boleh kosong
+- Uang diterima harus lebih dari 0
+- Uang diterima harus >= total bayar
+
+Jika validasi gagal, muncul alert dengan pesan yang jelas dan input field auto-focus.
+
+### 9.5 Yang Terjadi Saat "Bayar & Simpan"
+
+1. ✅ **No Transaksi** di-generate: `TRX-YYYYMMDD-NNNN`
+2. ✅ Data transaksi tersimpan (no transaksi, total, bayar, kembalian)
+3. ✅ Detail item tersimpan (nama, harga, jumlah per item)
+4. ✅ **Stok barang berkurang** otomatis
+5. ✅ **Mutasi stok tercatat** sebagai log "keluar"
+6. ✅ Muncul popup sukses dengan pilihan cetak nota
+
+### 9.6 Transaksi Berhasil
+
+```
+┌──────────────────────────────────────┐
+│            ✓ Berhasil!               │
+│                                      │
+│     No. TRX-20260628-0001            │
+│                                      │
+│   [📄 Cetak Nota]  [🔄 Baru]        │
+└──────────────────────────────────────┘
+```
 
 ---
 
@@ -374,12 +417,13 @@ Halaman untuk melihat **log semua pergerakan stok** (barang masuk & keluar).
 - **Jenis** — ▲ Masuk (dari supplier) atau ▼ Keluar (penjualan)
 - **Jumlah** — berapa banyak
 - **Stok Sebelum → Sesudah** — perubahan stok
+- **Referensi** — ID transaksi atau penerimaan terkait
 
 ---
 
 ## 11. Cetak Nota Penjualan
 
-Setelah transaksi berhasil, Anda bisa cetak nota dalam format PDF.
+Setelah transaksi berhasil, Anda bisa cetak nota dalam format PDF (A5).
 
 ### Contoh Nota
 
@@ -406,6 +450,100 @@ Setelah transaksi berhasil, Anda bisa cetak nota dalam format PDF.
 │   Terima kasih atas         │
 │   kunjungan Anda!           │
 └─────────────────────────────┘
+```
+
+**Format:**
+- Paper size: A5 portrait
+- Renderer: Dompdf
+- Output: PDF inline di browser (bukan download)
+
+---
+
+## 12. Teknologi & Arsitektur
+
+### Tech Stack
+
+| Komponen | Teknologi |
+|----------|-----------|
+| Framework | CodeIgniter 4.7.x |
+| Auth | CodeIgniter Shield |
+| Database | MySQL 8 |
+| Frontend | Tailwind CSS (CDN) |
+| Icons | Phosphor Icons |
+| Font | Playfair Display (serif) + System Sans |
+| PDF | Dompdf |
+
+### Struktur File
+
+```
+app/
+├── Config/
+│   ├── Auth.php          # Shield auth config
+│   ├── Routes.php        # Semua routing
+│   └── Filters.php       # Middleware auth
+├── Controllers/
+│   ├── Auth/             # Login controller override
+│   ├── BarangController.php
+│   ├── BarangMasukController.php
+│   ├── DashboardController.php
+│   ├── StokController.php
+│   ├── SupplierController.php
+│   └── TransaksiController.php
+├── Database/
+│   └── Migrations/       # 8 tabel + seeder
+├── Models/
+│   ├── BarangModel.php
+│   ├── BarangMasukModel.php
+│   ├── DetailBarangMasukModel.php
+│   ├── DetailTransaksiModel.php
+│   ├── MutasiStokModel.php
+│   ├── SupplierModel.php
+│   └── TransaksiModel.php
+├── Views/
+│   ├── Auth/             # Login page
+│   ├── barang/           # CRUD barang
+│   ├── barang_masuk/     # Penerimaan
+│   ├── dashboard/        # Dashboard
+│   ├── kategori/         # CRUD kategori
+│   ├── layouts/          # Main layout
+│   ├── stok/             # Mutasi stok
+│   ├── supplier/         # CRUD supplier
+│   └── transaksi/        # POS + riwayat
+public/
+└── assets/
+    └── uploads/barang/   # Foto produk
+```
+
+### Database Schema
+
+```
+┌──────────────┐     ┌──────────────────┐     ┌──────────────┐
+│    users     │     │  barang_masuk    │     │  transaksi   │
+│  (Shield)    │     │  - no_penerimaan │     │  - no_trx    │
+│              │     │  - supplier_id   │     │  - user_id   │
+└──────────────┘     │  - user_id       │     │  - total     │
+                     └────────┬─────────┘     └──────┬───────┘
+                              │                      │
+                     ┌────────┴─────────┐     ┌──────┴───────┐
+                     │ detail_barang_   │     │ detail_      │
+                     │ masuk            │     │ transaksi    │
+                     └──────────────────┘     └──────────────┘
+
+┌──────────────┐     ┌──────────────────┐     ┌──────────────┐
+│   barang     │     │ kategori_barang  │     │   supplier   │
+│  - kode_sku  │     │  - nama_kategori │     │  - nama      │
+│  - stok      │     └──────────────────┘     │  - alamat    │
+└──────────────┘                              └──────────────┘
+
+┌──────────────┐
+│ mutasi_stok  │  (log otomatis semua pergerakan)
+│  - jenis     │  (masuk/keluar)
+│  - jumlah    │
+│  - stok_     │
+│    sebelum   │
+│  - stok_     │
+│    sesudah   │
+└──────────────┘
 ```
 
 ---
@@ -448,17 +586,65 @@ Setelah transaksi berhasil, Anda bisa cetak nota dalam format PDF.
 
 ## URL Halaman
 
-| Halaman | URL |
-|---------|-----|
-| Dashboard | `/` |
-| Barang | `/barang` |
-| Kategori | `/kategori` |
-| Supplier | `/supplier` |
-| Barang Masuk | `/barang-masuk` |
-| Transaksi (POS) | `/transaksi/pos` |
-| Riwayat Transaksi | `/transaksi` |
-| Mutasi Stok | `/stok/mutasi` |
+| Halaman | URL | Method |
+|---------|-----|--------|
+| Login | `/login` | GET/POST |
+| Dashboard | `/` | GET |
+| Daftar Barang | `/barang` | GET |
+| Tambah Barang | `/barang/create` | GET |
+| Simpan Barang | `/barang` | POST |
+| Detail Barang | `/barang/{id}` | GET |
+| Edit Barang | `/barang/{id}/edit` | GET |
+| Update Barang | `/barang/{id}` | PUT |
+| Hapus Barang | `/barang/{id}` | DELETE |
+| Daftar Kategori | `/kategori` | GET |
+| Daftar Supplier | `/supplier` | GET |
+| Barang Masuk | `/barang-masuk` | GET |
+| Tambah Penerimaan | `/barang-masuk/create` | GET |
+| Simpan Penerimaan | `/barang-masuk` | POST |
+| Detail Penerimaan | `/barang-masuk/{id}` | GET |
+| Kasir / POS | `/transaksi/pos` | GET |
+| Simpan Transaksi | `/transaksi/store` | POST |
+| Riwayat Transaksi | `/transaksi` | GET |
+| Detail Transaksi | `/transaksi/{id}` | GET |
+| Cetak Nota PDF | `/transaksi/nota-pdf/{id}` | GET |
+| Mutasi Stok | `/stok/mutasi` | GET |
+| Logout | `/logout` | GET |
+
+---
+
+## Auto-Numbering
+
+| Entity | Format | Contoh |
+|--------|--------|--------|
+| SKU Barang | `BRG-YYYYMMDD-NNNN` | `BRG-20260628-0001` |
+| No Penerimaan | `BMK-YYYYMMDD-NNNN` | `BMK-20260628-0001` |
+| No Transaksi | `TRX-YYYYMMDD-NNNN` | `TRX-20260628-0001` |
+
+---
+
+## Fitur UI
+
+### Desain Visual
+- **Font:** Playfair Display (serif) untuk judul, System Sans untuk body
+- **Warna:** Warm monochrome palette dengan accent hijau (sukses), oranye (warning), merah (danger)
+- **Icons:** Phosphor Icons (konsisten stroke width)
+- **Layout:** Fixed sidebar + content area
+
+### Interaksi
+- **Hover states:** Semua tombol dan kartu punya efek hover
+- **Transisi:** 150-200ms ease untuk semua elemen interaktif
+- **Focus states:** Ring shadow pada input fields saat focus
+- **Empty states:** Ikon + deskripsi untuk keranjang kosong, pencarian nihil
+- **Loading states:** Spinner pada tombol "Bayar & Simpan" saat memproses
+- **Error alerts:** Inline validation dengan pesan yang jelas
+
+### Responsive
+- Sidebar collapsible di mobile
+- Grid layout menyesuaikan layar
+- Form fields full-width di mobile
 
 ---
 
 *Dokumen ini untuk keperluan pemahaman alur aplikasi Toko Sinar Laris.*
+*Terakhir diperbarui: 28 Juni 2026*

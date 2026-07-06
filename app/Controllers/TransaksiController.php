@@ -148,7 +148,7 @@ class TransaksiController extends BaseController
             }
 
             $noTransaksi = $this->transaksiModel->generateNoTransaksi();
-            $userId = session()->get('user_id') ?? 1;
+            $userId = session()->get('user')->id ?? 1;
             $now = date('Y-m-d H:i:s');
 
             $trxId = $this->transaksiModel->insert([
@@ -229,6 +229,6 @@ class TransaksiController extends BaseController
         $dompdf->loadHtml($html);
         $dompdf->setPaper('A5', 'portrait');
         $dompdf->render();
-        $dompdf->inline("nota_{$trx['no_transaksi']}.pdf");
+        $dompdf->stream("nota_{$trx['no_transaksi']}.pdf", ['Attachment' => false]);
     }
 }

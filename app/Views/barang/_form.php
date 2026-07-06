@@ -9,9 +9,9 @@
         </div>
     <?php endif; ?>
 
-    <form action="<?= isset($barang) ? '/barang/' . $barang['id'] : '/barang' ?>" method="POST" enctype="multipart/form-data">
+    <form action="<?= !empty($barang['id']) ? '/barang/' . $barang['id'] : '/barang' ?>" method="POST" enctype="multipart/form-data">
         <?= csrf_field() ?>
-        <?php if (isset($barang)): ?>
+        <?php if (!empty($barang['id'])): ?>
             <input type="hidden" name="_method" value="PUT">
         <?php endif; ?>
 

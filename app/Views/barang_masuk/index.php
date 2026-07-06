@@ -5,7 +5,7 @@
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
     <h1 style="font-family:var(--font-serif);font-size:1.75rem;font-weight:600;color:var(--text-primary)">Barang Masuk</h1>
     <a href="/barang-masuk/create" class="btn-primary">
-        <i class="ph ph-package-plus"></i> Tambah Penerimaan
+        <i class="ph ph-plus-circle"></i> Tambah Penerimaan
     </a>
 </div>
 

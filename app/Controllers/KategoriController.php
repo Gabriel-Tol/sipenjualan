@@ -91,7 +91,7 @@ class KategoriController extends BaseController
             return redirect()->to('/kategori')->with('error', 'Kategori tidak ditemukan.');
         }
 
-        $used = $this->db->table('barang')->where('kategori_id', $id)->countAllResults();
+        $used = \Config\Database::connect()->table('barang')->where('kategori_id', $id)->countAllResults();
         if ($used > 0) {
             return redirect()->to('/kategori')->with('error', 'Kategori tidak bisa dihapus karena masih digunakan oleh barang.');
         }

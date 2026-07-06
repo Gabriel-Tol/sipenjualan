@@ -12,7 +12,7 @@
         <div class="relative z-10 text-center px-8">
             <!-- Icon -->
             <div class="mb-6">
-                <i class="ph-bold ph-store text-text-primary text-4xl"></i>
+                <i class="ph ph-store text-text-primary text-4xl"></i>
             </div>
 
             <!-- Brand Name -->
@@ -37,7 +37,7 @@
             <!-- Mobile Header (visible only on mobile) -->
             <div class="md:hidden text-center mb-10">
                 <div class="mb-4">
-                    <i class="ph-bold ph-store text-text-primary text-3xl"></i>
+                    <i class="ph ph-store text-text-primary text-3xl"></i>
                 </div>
                 <h1 class="font-serif text-3xl font-bold text-text-primary tracking-tight leading-none mb-2">
                     Toko Sinar Laris
@@ -138,7 +138,7 @@
                         style="border-radius: 6px;"
                     >
                         Masuk
-                        <i class="ph-bold ph-arrow-right text-base"></i>
+                        <i class="ph ph-arrow-right text-base"></i>
                     </button>
                 </form>
 
